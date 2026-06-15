@@ -1,0 +1,22 @@
+@font-face {
+  font-family: "QuraanFont";
+  src: url("../fonts/DTHULUTH-II-1.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "titlesFont";
+  src: url("../fonts/33-B-Fantezy.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "romanticFont";
+  src: url("../fonts/Romantic\ Chicago.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}

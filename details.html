@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wedding Details</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Amiri:ital@0;1&family=Montserrat:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #4e5334;
+        font-family: "Cormorant Garamond", serif;
+        color: #4a3e3d;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow-x: hidden;
+        padding: 10px;
+      }
+
+      .wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 750px;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* --- DETAILS CONTAINER --- */
+      .details-card {
+        width: 100%;
+        background: url("assets/WALLPICHUB.jpg") no-repeat center center;
+        background-size: cover;
+        background-color: #fcfbfa; /* Fallback elegant white */
+        border-radius: 12px;
+        padding: 40px 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        margin: 20px 0;
+
+        /* Initial state is hidden for the smooth entry animation */
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 1s ease 0.1s, transform 1s ease 0.1s;
+        pointer-events: none;
+      }
+
+      .details-card.show-up {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .details-title {
+        font-size: 2.2rem;
+        letter-spacing: 1px;
+        color: #000000;
+        margin-bottom: 15px;
+        font-family: "QuraanFont", "Amiri", serif;
+      }
+
+      .quran-verse {
+        font-family: "QuraanFont", "Amiri", serif;
+        font-size: 1.4rem;
+        margin: 20px auto;
+        max-width: 90%;
+        color: #000000;
+        line-height: 1.8;
+        direction: rtl;
+      }
+
+      .titles-names {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        flex-direction: row-reverse;
+        font-family: "titlesFont", "Amiri", serif;
+        margin: 40px 0;
+        gap: 15px;
+      }
+
+      .titles-names p {
+        font-size: 2.5rem;
+        color: #3b421e;
+        white-space: nowrap;
+      }
+      
+      .titles-names p:nth-child(1) {
+        align-self: center;
+      }
+      
+      .titles-names p:nth-child(3) {
+        align-self: center;
+      }
+      
+      .titles-names img {
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+      }
+
+      .countdown-row {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin: 30px 0;
+        font-family: "Times New Roman", Times, serif;
+      }
+
+      .time-item {
+        background-color: #f7f5f0;
+        border: 1px solid #e3ded5;
+        flex: 1;
+        max-width: 75px;
+        padding: 10px 2px;
+        border-radius: 6px;
+      }
+
+      .time-item .number {
+        display: block;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #3b421e;
+      }
+
+      .time-item .label {
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #8a8276;
+        margin-top: 4px;
+      }
+
+      /* --- CALENDAR COMPONENT STYLES --- */
+      .calendar-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 40px auto;
+        width: 100%;
+        max-width: 320px;
+        background: transparent;
+        font-family: "Times New Roman", Times, serif;
+      }
+
+      .calendar-header-date {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        color: #3b421e;
+      }
+
+      .calendar-header-date .arabic-text {
+        font-family: "Amiri", serif;
+        font-size: 1.5rem;
+      }
+
+      .calendar-header-date .day-number {
+        font-size: 2.2rem;
+        font-weight: 300;
+      }
+
+      .calendar-header-date .divider {
+        font-size: 2rem;
+        font-weight: 200;
+        color: #3b421e;
+      }
+
+      .calendar-year {
+        font-size: 2.2rem;
+        font-weight: 300;
+        color: #3b421e;
+        margin-top: 5px;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+      }
+
+      .calendar-card {
+        background-color: #ffffff;
+        border: 1px solid #dcd6cd;
+        border-radius: 14px;
+        width: 100%;
+        padding: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      }
+
+      .calendar-month-title {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: #3b421e;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        row-gap: 12px;
+        column-gap: 4px;
+        text-align: center;
+        align-items: center;
+      }
+
+      .weekday-label {
+        font-size: 0.85rem;
+        color: #a39b8f;
+        font-weight: 400;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #3b421e;
+        margin-bottom: 5px;
+      }
+
+      .calendar-day {
+        font-size: 1rem;
+        color: #3b421e;
+        height: 35px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+      }
+
+      .calendar-day.empty {
+        pointer-events: none;
+      }
+
+      .calendar-day.wedding-day {
+        color: #ffffff;
+        font-weight: bold;
+        z-index: 1;
+      }
+
+      .calendar-day.wedding-day::before {
+        content: "♥";
+        position: absolute;
+        font-size: 3.5rem;
+        color: #3b421e;
+        z-index: -1;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2));
+      }
+
+      /* --- MAP --- */
+      .map-container {
+        margin: 35px auto 25px;
+        width: 100%;
+        max-width: 500px;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      }
+
+      .map-container iframe {
+        width: 100%;
+        height: 300px;
+        border: 0;
+        display: block;
+      }
+
+      .venue-info {
+        font-size: 1.6rem;
+        color: #000000;
+        margin-top: 40px;
+        font-family: "QuraanFont","Amiri", serif;
+        line-height: 1.6;
+        padding: 0 10px;
+      }
+
+      /* --- Particles System --- */
+      .flower-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .petal {
+        position: absolute;
+        background-color: #e8a7a1;
+        border-radius: 15% 70% 15% 70%;
+        opacity: 0.8;
+        pointer-events: none;
+        animation: fall linear forwards;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(-20px) rotate(0deg);
+        }
+        100% {
+          transform: translateY(105vh) rotate(720deg);
+        }
+      }
+
+      /* --- MEDIA QUERIES FOR SMALL MOBILE DEVICES --- */
+      @media (max-width: 480px) {
+        body {
+          padding: 5px;
+        }
+        
+        .details-card {
+          padding: 30px 15px;
+          margin: 10px 0;
+        }
+
+        .details-title {
+          font-size: 1.8rem;
+        }
+
+        .quran-verse {
+          font-size: 1.15rem;
+          max-width: 100%;
+        }
+
+        .titles-names {
+          flex-direction: column;
+          gap: 10px;
+          margin: 25px 0;
+        }
+
+        .titles-names p {
+          font-size: 2.2rem;
+        }
+
+        .titles-names img {
+          width: 90px;
+          height: 90px;
+        }
+
+        .time-item .number {
+          font-size: 1.2rem;
+        }
+
+        .venue-info {
+          font-size: 1.3rem;
+          margin-top: 30px;
+        }
+        
+        .map-container iframe {
+          height: 250px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="details-card" id="pageDetails">
+        <div class="aaya">
+          <h2 class="details-title">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</h2>
+          <p class="quran-verse">
+            وَمِنْ آَيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا
+            لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً
+            إِنَّ فِي ذَلِكَ لَآَيَاتٍ لِقومٍ يَتَفَكَّرُونَ
+          </p>
+        </div>
+
+        <div class="titles-names">
+          <p>محمد حمدى</p>
+          <img src="assets/dbl2_00216000.png" alt="Wedding Rings" />
+          <p>ملك ياسر</p>
+        </div>
+
+        <div class="countdown-row">
+          <div class="time-item">
+            <span class="number" id="days-box">00</span>
+            <span class="label">Days</span>
+          </div>
+          <div class="time-item">
+            <span class="number" id="hours-box">00</span>
+            <span class="label">Hrs</span>
+          </div>
+          <div class="time-item">
+            <span class="number" id="minutes-box">00</span>
+            <span class="label">Mins</span>
+          </div>
+          <div class="time-item">
+            <span class="number" id="seconds-box">00</span>
+            <span class="label">Secs</span>
+          </div>
+        </div>
+
+        <div class="calendar-container">
+          <div class="calendar-header-date">
+            <span class="arabic-text">الأربعاء</span>
+            <span class="divider">|</span>
+            <span class="day-number">29</span>
+            <span class="divider">|</span>
+            <span class="arabic-text">يوليو</span>
+          </div>
+          <div class="calendar-year">2026</div>
+
+          <div class="calendar-card">
+            <div class="calendar-month-title arabic-text">يوليو 2026</div>
+
+            <div class="calendar-grid">
+              <div class="weekday-label">Su</div>
+              <div class="weekday-label">Mo</div>
+              <div class="weekday-label">Tu</div>
+              <div class="weekday-label">We</div>
+              <div class="weekday-label">Th</div>
+              <div class="weekday-label">Fr</div>
+              <div class="weekday-label">Sa</div>
+
+              <div class="calendar-day empty"></div>
+              <div class="calendar-day empty"></div>
+              <div class="calendar-day empty"></div>
+
+              <div class="calendar-day">1</div>
+              <div class="calendar-day">2</div>
+              <div class="calendar-day">3</div>
+              <div class="calendar-day">4</div>
+
+              <div class="calendar-day">5</div>
+              <div class="calendar-day">6</div>
+              <div class="calendar-day">7</div>
+              <div class="calendar-day">8</div>
+              <div class="calendar-day">9</div>
+              <div class="calendar-day">10</div>
+              <div class="calendar-day">11</div>
+
+              <div class="calendar-day">12</div>
+              <div class="calendar-day">13</div>
+              <div class="calendar-day">14</div>
+              <div class="calendar-day">15</div>
+              <div class="calendar-day">16</div>
+              <div class="calendar-day">17</div>
+              <div class="calendar-day">18</div>
+
+              <!-- Fixed typo: Changed from 29 to 19 to align layout -->
+              <div class="calendar-day">19</div> 
+              <div class="calendar-day">20</div>
+              <div class="calendar-day">21</div>
+              <div class="calendar-day">22</div>
+              <div class="calendar-day">23</div>
+              <div class="calendar-day">24</div>
+              <div class="calendar-day">25</div>
+
+              <div class="calendar-day">26</div>
+              <div class="calendar-day">27</div>
+              <div class="calendar-day">28</div>
+
+              <div class="calendar-day wedding-day">29</div>
+
+              <div class="calendar-day">30</div>
+              <div class="calendar-day">31</div>
+              <div class="calendar-day empty"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3457.6822854689385!2d30.949475699999997!3d29.9310476!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145855f8570a8def%3A0x43e1f3916f80d4fd!2sMountain%20Rose%20hotel!5e0!3m2!1sen!2seg!4v1781306658144!5m2!1sen!2seg"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <div class="venue-info">
+          بارك الله لهما و بارك عليهما و جمع بينهما في خير
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const EVENT_TARGET_DATE = new Date("2026-07-29T18:00:00").getTime();
+
+      window.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("pageDetails").classList.add("show-up");
+        createPetalShower();
+      });
+
+      const timerEngine = setInterval(function () {
+        const rightNow = new Date().getTime();
+        const timeDifference = EVENT_TARGET_DATE - rightNow;
+
+        const calculatedDays = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+        const calculatedHours = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const calculatedMinutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+        const calculatedSeconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
+
+        document.getElementById("days-box").innerText = calculatedDays < 10 ? "0" + calculatedDays : calculatedDays;
+        document.getElementById("hours-box").innerText = calculatedHours < 10 ? "0" + calculatedHours : calculatedHours;
+        document.getElementById("minutes-box").innerText = calculatedMinutes < 10 ? "0" + calculatedMinutes : calculatedMinutes;
+        document.getElementById("seconds-box").innerText = calculatedSeconds < 10 ? "0" + calculatedSeconds : calculatedSeconds;
+
+        if (timeDifference < 0) {
+          clearInterval(timerEngine);
+          document.querySelectorAll(".time-item .number").forEach((box) => (box.innerText = "00"));
+        }
+      }, 1000);
+
+      function createPetalShower() {
+        const container = document.createElement("div");
+        container.className = "flower-container";
+        document.body.appendChild(container);
+
+        setInterval(() => {
+          const petal = document.createElement("div");
+          petal.className = "petal";
+          petal.style.left = Math.random() * 100 + "vw";
+
+          const size = Math.random() * 8 + 6;
+          petal.style.width = size + "px";
+          petal.style.height = size + "px";
+
+          const duration = Math.random() * 5 + 5;
+          petal.style.animationDuration = duration + "s";
+
+          const colors = ["#e8a7a1", "#f2beba", "#df928a", "#e0b0a8"];
+          petal.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+          container.appendChild(petal);
+          setTimeout(() => {
+            petal.remove();
+          }, duration * 1000);
+        }, 300);
+      }
+    </script>
+  </body>
+</html>
